@@ -1,0 +1,76 @@
+---
+layout: default
+title: "류준영 — 개발자"
+---
+<section class="hero">
+  <img class="hero-avatar" src="{{ '/assets/avatar.jpg' | relative_url }}" alt="류준영" />
+  <div class="hero-text">
+    <p class="kicker">Backend / Search Engineer</p>
+    <h1>류준영</h1>
+    <p class="bio">검색 솔루션 기업 큐리온에서 검색 API·시스템을 설계·구현하고 있습니다. 배구 커뮤니티 플랫폼 배구구를 만들고, 초등학교 교사에서 개발자로 전환한 경험이 있습니다.</p>
+    <div class="links">
+      <a href="mailto:ryjun91@gmail.com">Email</a>
+      <a href="https://github.com/SLIPPECAT" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://blog.naver.com/divdivdiv" target="_blank" rel="noopener">Blog</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  {% include court-line.html label="Career" %}
+  {% for item in site.data.career %}
+  <div class="timeline-item">
+    <div class="period">{{ item.period }}</div>
+    <div>
+      <p class="role">{{ item.role }}</p>
+      <p class="desc">{{ item.desc }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="block">
+  {% include court-line.html label="Featured Project" %}
+  <div class="project-card">
+    <h3>배구구 (Baegugu)</h3>
+    <p class="tagline">배구를 더 편하게, 더 즐겁게 — 배구인을 위한 커뮤니티 플랫폼</p>
+    <div class="tags">
+      <span class="tag">WEB</span>
+      <span class="tag">iOS</span>
+      <span class="tag">ANDROID</span>
+    </div>
+    <p class="stack-line">Next.js · TypeScript · Spring Boot · JPA · PostgreSQL · Flutter · GCP Cloud Run · Gemini 2.5</p>
+  </div>
+</section>
+
+<section class="block">
+  {% include court-line.html label="Skills" %}
+  <div class="skill-groups">
+    <div>
+      <h4>Backend</h4>
+      <div class="pill-row">
+        <span class="pill">Java</span>
+        <span class="pill">Spring</span>
+        <span class="pill">Python</span>
+      </div>
+    </div>
+    <div>
+      <h4>Data / Search</h4>
+      <div class="pill-row">
+        <span class="pill">Kafka</span>
+        <span class="pill">ELK</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  {% include court-line.html label="Education &amp; Certifications" %}
+  <ul class="simple-list">
+    {% for item in site.data.education %}
+    <li><span>{{ item.name }}</span><span class="muted">{{ item.note }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<footer>© 2026 류준영 · Jekyll</footer>

@@ -1,0 +1,12 @@
+title: 류준영
+description: "검색 솔루션 기업 큐리온 책임 연구원. 배구구(Baegugu) 개발자."
+url: "https://slippecat.github.io"
+
+markdown: kramdown
+plugins:
+  - jekyll-feed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

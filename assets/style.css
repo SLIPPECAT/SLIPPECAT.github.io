@@ -1,0 +1,367 @@
+/* ================================================================
+   류준영 — 개발자 랜딩페이지
+   컨셉: "코트 라인" — 실내 배구 코트의 야간 조명 아래 스코어보드.
+   구분선은 코트 중앙선 + 네트 안테나를 형상화한 짧은 세로 틱으로 표현.
+   ================================================================ */
+
+:root {
+  --bg: #0e1a2b;
+  --bg-elevated: #16283c;
+  --line: #2f4863;
+  --ink: #eef3f7;
+  --ink-dim: #93a7bb;
+  --accent: #ffb703;
+  --accent-ink: #1a1305;
+  --radius: 5px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #eef2f7;
+    --bg-elevated: #ffffff;
+    --line: #c7d3df;
+    --ink: #142534;
+    --ink-dim: #55697c;
+    --accent: #c96f00;
+    --accent-ink: #fff8ee;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1a2b;
+  --bg-elevated: #16283c;
+  --line: #2f4863;
+  --ink: #eef3f7;
+  --ink-dim: #93a7bb;
+  --accent: #ffb703;
+  --accent-ink: #1a1305;
+}
+
+:root[data-theme="light"] {
+  --bg: #eef2f7;
+  --bg-elevated: #ffffff;
+  --line: #c7d3df;
+  --ink: #142534;
+  --ink-dim: #55697c;
+  --accent: #c96f00;
+  --accent-ink: #fff8ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a {
+  color: inherit;
+}
+
+/* -- court-line divider: a rule with small vertical ticks at each end,
+      the way a volleyball net's antennae mark its boundary -- */
+.court-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+.court-line::before,
+.court-line .rule {
+  content: "";
+}
+.court-line .tick {
+  width: 2px;
+  height: 14px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.court-line .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.court-line .label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+/* -- Hero -- */
+.hero {
+  padding: 88px 0 56px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: rise 0.5s ease-out 0.05s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-avatar {
+  width: 116px;
+  height: 116px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.hero-text .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.hero-text .kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+
+.hero-text h1 {
+  margin: 0 0 10px;
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hero-text p.bio {
+  margin: 0 0 22px;
+  color: var(--ink-dim);
+  max-width: 48ch;
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.links a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* -- Sections -- */
+section.block {
+  padding: 12px 0 40px;
+}
+
+/* -- Timeline (career) -- */
+.timeline-item {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-item:first-of-type {
+  border-top: none;
+}
+
+.timeline-item .period {
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.timeline-item .role {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.timeline-item .desc {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* -- Featured project (roster card) -- */
+.project-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+
+.project-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.project-card .tagline {
+  color: var(--ink-dim);
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.stack-line {
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* -- Skills -- */
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 22px;
+}
+
+.skill-groups h4 {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  font-size: 0.85rem;
+  padding: 5px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+/* -- Education / certs -- */
+.simple-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.simple-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.9rem;
+}
+
+.simple-list li:first-child {
+  border-top: none;
+}
+
+.simple-list .muted {
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+footer {
+  padding: 32px 0 72px;
+  color: var(--ink-dim);
+  font-size: 0.78rem;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 56px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-text .kicker {
+    justify-content: center;
+  }
+  .links {
+    justify-content: center;
+  }
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .simple-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
