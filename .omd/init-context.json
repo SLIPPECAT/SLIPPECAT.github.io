@@ -1,0 +1,14 @@
+{
+  "reference_id": "wanted",
+  "description": "wanted-style design system setup via builder config (ref=wanted; components: button, input, table, card, badge, tabs, dialog)",
+  "mode": "inspired",
+  "delta_set": {
+    "axes": {},
+    "voiceHints": [],
+    "matchedKeywords": ["productivity", "career", "developer-portfolio"],
+    "warnings": []
+  },
+  "requested_components": ["button", "input", "table", "card", "badge", "tabs", "dialog"],
+  "builder_url": "https://oh-my-design.kr/builder?step=preview&ref=wanted&cfg=d2FudGVkfHx8fHwwfGJ1dHRvbixpbnB1dCx0YWJsZSxjYXJkLGJhZGdlLHRhYnMsZGlhbG9n",
+  "bootstrapped_at": "2026-07-31"
+}

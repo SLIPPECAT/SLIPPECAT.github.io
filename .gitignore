@@ -3,3 +3,5 @@ vendor
 .jekyll-cache
 .sass-cache
 .bundle
+.claude/
+.cursor/

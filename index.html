@@ -5,19 +5,18 @@ title: "류준영 — 개발자"
 <section class="hero">
   <img class="hero-avatar" src="{{ '/assets/avatar.jpg' | relative_url }}" alt="류준영" />
   <div class="hero-text">
-    <p class="kicker">Backend / Search Engineer</p>
     <h1>류준영</h1>
-    <p class="bio">검색 솔루션 기업 큐리온에서 검색 API·시스템을 설계·구현하고 있습니다. 배구 커뮤니티 플랫폼 배구구를 만들고, 초등학교 교사에서 개발자로 전환한 경험이 있습니다.</p>
+    <p class="bio">초등학교 교사에서 개발자로 전환한 뒤, 검색 솔루션 기업 큐리온에서 책임연구원으로 근무했습니다. 이후 배구 커뮤니티 플랫폼 배구구를 만들었습니다.</p>
     <div class="links">
-      <a href="mailto:ryjun91@gmail.com">Email</a>
-      <a href="https://github.com/SLIPPECAT" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://blog.naver.com/divdivdiv" target="_blank" rel="noopener">Blog</a>
+      <a href="mailto:ryjun91@naver.com" title="ryjun91@naver.com">이메일</a>
+      <a href="https://github.com/SLIPPECAT" target="_blank" rel="noopener" class="btn-secondary" title="github.com/SLIPPECAT">GitHub</a>
+      <a href="https://blog.naver.com/divdivdiv" target="_blank" rel="noopener" class="btn-secondary" title="blog.naver.com/divdivdiv">블로그</a>
     </div>
   </div>
 </section>
 
 <section class="block">
-  {% include court-line.html label="Career" %}
+  <h2>경력</h2>
   {% for item in site.data.career %}
   <div class="timeline-item">
     <div class="period">{{ item.period }}</div>
@@ -30,24 +29,44 @@ title: "류준영 — 개발자"
 </section>
 
 <section class="block">
-  {% include court-line.html label="Featured Project" %}
+  <h2>대표 프로젝트</h2>
   <div class="project-card">
     <h3>배구구 (Baegugu)</h3>
     <p class="tagline">배구를 더 편하게, 더 즐겁게 — 배구인을 위한 커뮤니티 플랫폼</p>
     <div class="tags">
-      <span class="tag">WEB</span>
-      <span class="tag">iOS</span>
-      <span class="tag">ANDROID</span>
+      <a class="tag" href="https://baegugu.com" target="_blank" rel="noopener">WEB</a>
+      <a class="tag" href="https://apps.apple.com/us/app/%EB%B0%B0%EA%B5%AC%EA%B5%AC/id6757256785" target="_blank" rel="noopener">iOS</a>
+      <a class="tag" href="https://play.google.com/store/apps/details?id=com.baegugu.app" target="_blank" rel="noopener">ANDROID</a>
     </div>
     <p class="stack-line">Next.js · TypeScript · Spring Boot · JPA · PostgreSQL · Flutter · GCP Cloud Run · Gemini 2.5</p>
   </div>
 </section>
 
 <section class="block">
-  {% include court-line.html label="Skills" %}
+  <h2>다른 프로젝트</h2>
+  <ul class="project-list">
+    {% for item in site.data.other_projects %}
+    <li>
+      <div class="proj-info">
+        <p class="proj-name">{{ item.name }}</p>
+        <p class="proj-desc">{{ item.desc }}</p>
+      </div>
+      <div class="proj-links">
+        <a class="tag" href="{{ item.repo }}" target="_blank" rel="noopener">GitHub</a>
+        {% if item.demo.size > 0 %}
+        <a class="tag" href="{{ item.demo }}" target="_blank" rel="noopener">배포</a>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="block">
+  <h2>기술 스택</h2>
   <div class="skill-groups">
     <div>
-      <h4>Backend</h4>
+      <h4>백엔드</h4>
       <div class="pill-row">
         <span class="pill">Java</span>
         <span class="pill">Spring</span>
@@ -55,7 +74,7 @@ title: "류준영 — 개발자"
       </div>
     </div>
     <div>
-      <h4>Data / Search</h4>
+      <h4>데이터 · 검색</h4>
       <div class="pill-row">
         <span class="pill">Kafka</span>
         <span class="pill">ELK</span>
@@ -65,7 +84,7 @@ title: "류준영 — 개발자"
 </section>
 
 <section class="block">
-  {% include court-line.html label="Education &amp; Certifications" %}
+  <h2>학력 및 자격증</h2>
   <ul class="simple-list">
     {% for item in site.data.education %}
     <li><span>{{ item.name }}</span><span class="muted">{{ item.note }}</span></li>

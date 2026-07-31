@@ -1,218 +1,242 @@
 /* ================================================================
    류준영 — 개발자 랜딩페이지
-   컨셉: "코트 라인" — 실내 배구 코트의 야간 조명 아래 스코어보드.
-   구분선은 코트 중앙선 + 네트 안테나를 형상화한 짧은 세로 틱으로 표현.
+   Design system: DESIGN.md (bootstrapped from Wanted Montage)
    ================================================================ */
 
 :root {
-  --bg: #0e1a2b;
-  --bg-elevated: #16283c;
-  --line: #2f4863;
-  --ink: #eef3f7;
-  --ink-dim: #93a7bb;
-  --accent: #ffb703;
-  --accent-ink: #1a1305;
-  --radius: 5px;
-}
+  /* -- color roles (DESIGN.md §2) -- */
+  --canvas: #ffffff;
+  --surface-subtle: #f8f8f8;
+  --heading: #171719;
+  --body: #333333;
+  --secondary: #858688;
+  --hairline: #e8e9ea;
+  --primary: #0066ff;
+  --on-primary: #ffffff;
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #eef2f7;
-    --bg-elevated: #ffffff;
-    --line: #c7d3df;
-    --ink: #142534;
-    --ink-dim: #55697c;
-    --accent: #c96f00;
-    --accent-ink: #fff8ee;
-  }
+  --bg: var(--surface-subtle);
+  --card-bg: var(--canvas);
+
+  /* -- radius scale (DESIGN.md §4/§5) -- */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-menu: 16px;
+  --radius-full: 9999px;
+
+  /* -- spacing scale (DESIGN.md tokens) -- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 14px;
+  --space-lg: 20px;
+  --space-xl: 40px;
+
+  /* -- control border (DESIGN.md §4 Button) -- */
+  --control-border: 1px solid rgba(112, 115, 124, 0.16);
 }
 
 :root[data-theme="dark"] {
-  --bg: #0e1a2b;
-  --bg-elevated: #16283c;
-  --line: #2f4863;
-  --ink: #eef3f7;
-  --ink-dim: #93a7bb;
-  --accent: #ffb703;
-  --accent-ink: #1a1305;
-}
-
-:root[data-theme="light"] {
-  --bg: #eef2f7;
-  --bg-elevated: #ffffff;
-  --line: #c7d3df;
-  --ink: #142534;
-  --ink-dim: #55697c;
-  --accent: #c96f00;
-  --accent-ink: #fff8ee;
+  --canvas: #161b22;
+  --surface-subtle: #0d1117;
+  --heading: #e6edf3;
+  --body: #c9d1d9;
+  --secondary: #8b949e;
+  --hairline: #30363d;
+  --primary: #58a6ff;
+  --on-primary: #0d1117;
+  --control-border: 1px solid rgba(139, 148, 158, 0.3);
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", "Malgun Gothic", sans-serif;
-  line-height: 1.6;
+  color: var(--body);
+  font-family: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  font-size: 14px;
+  line-height: 1.43;
+  padding: var(--space-lg);
   transition: background 0.2s, color 0.2s;
-}
-
-.wrap {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 24px;
 }
 
 a {
   color: inherit;
 }
 
-/* -- court-line divider: a rule with small vertical ticks at each end,
-      the way a volleyball net's antennae mark its boundary -- */
-.court-line {
-  display: flex;
+/* -- Theme toggle (light default, manual switch — DESIGN.md §4 Button tokens) -- */
+.theme-toggle {
+  position: fixed;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 28px;
-}
-.court-line::before,
-.court-line .rule {
-  content: "";
-}
-.court-line .tick {
-  width: 2px;
-  height: 14px;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-.court-line .rule {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-.court-line .label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-dim);
-  white-space: nowrap;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  border: var(--control-border);
+  background: var(--canvas);
+  color: var(--heading);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
 }
 
-/* -- Hero -- */
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background: color-mix(in srgb, var(--heading) 6%, transparent);
+  border-color: var(--secondary);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+.wrap {
+  max-width: 800px;
+  margin: var(--space-xl) auto;
+  background: var(--card-bg);
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--hairline);
+}
+
+/* -- Hero / profile header -- */
 .hero {
-  padding: 88px 0 56px;
   display: flex;
   align-items: center;
-  gap: 36px;
-  flex-wrap: wrap;
-  opacity: 0;
-  animation: rise 0.5s ease-out 0.05s forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero {
-    opacity: 1;
-    animation: none;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  gap: var(--space-lg);
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: var(--space-xl);
+  margin-bottom: var(--space-xl);
 }
 
 .hero-avatar {
-  width: 116px;
-  height: 116px;
-  border-radius: var(--radius);
+  width: 110px;
+  height: 110px;
+  border-radius: var(--radius-full);
   object-fit: cover;
-  border: 1px solid var(--line);
   flex-shrink: 0;
+  border: 1px solid var(--hairline);
 }
 
 .hero-text .kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.74rem;
+  font-size: 12px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  margin: 0 0 10px;
-}
-
-.hero-text .kicker::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
+  letter-spacing: 0.03em;
+  color: var(--primary);
+  margin: 0 0 var(--space-sm);
 }
 
 .hero-text h1 {
-  margin: 0 0 10px;
-  font-size: 2.15rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  margin: 0 0 var(--space-sm);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  color: var(--heading);
 }
 
 .hero-text p.bio {
-  margin: 0 0 22px;
-  color: var(--ink-dim);
-  max-width: 48ch;
+  margin: 0 0 var(--space-md);
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.43;
+  max-width: 52ch;
 }
 
 .links {
   display: flex;
-  gap: 8px;
+  gap: var(--space-sm);
   flex-wrap: wrap;
 }
 
+/* -- Button (DESIGN.md §4: transparent, bordered — no filled variant) -- */
 .links a {
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  border: 1px solid var(--line);
+  height: 32px;
   padding: 7px 14px;
-  border-radius: var(--radius);
-  font-size: 0.85rem;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  border-radius: var(--radius-control);
+  border: var(--control-border);
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 400;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .links a:hover,
 .links a:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  border-color: var(--primary);
 }
 
 .links a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+.links a.btn-secondary {
+  height: 36px;
+  padding: 7px 11px;
+  color: var(--heading);
+}
+
+.links a.btn-secondary:hover,
+.links a.btn-secondary:focus-visible {
+  background: color-mix(in srgb, var(--heading) 6%, transparent);
+  border-color: var(--secondary);
 }
 
 /* -- Sections -- */
 section.block {
-  padding: 12px 0 40px;
+  margin-bottom: var(--space-xl);
+}
+
+section.block h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+  border-bottom: 2px solid var(--primary);
+  display: inline-block;
+  padding-bottom: var(--space-xs);
+  margin: 0 0 var(--space-md);
 }
 
 /* -- Timeline (career) -- */
 .timeline-item {
   display: grid;
   grid-template-columns: 128px 1fr;
-  gap: 14px;
+  gap: var(--space-md);
   padding: 13px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hairline);
 }
 
 .timeline-item:first-of-type {
@@ -220,94 +244,123 @@ section.block {
 }
 
 .timeline-item .period {
-  color: var(--ink-dim);
-  font-size: 0.82rem;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   padding-top: 2px;
 }
 
 .timeline-item .role {
+  font-size: 16px;
   font-weight: 600;
-  margin: 0 0 4px;
+  line-height: 1.5;
+  color: var(--heading);
+  margin: 0 0 var(--space-xs);
 }
 
 .timeline-item .desc {
-  color: var(--ink-dim);
-  font-size: 0.9rem;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.43;
   margin: 0;
 }
 
-/* -- Featured project (roster card) -- */
+/* -- Featured project card (DESIGN.md §4: flat, 12px radius, no shadow) -- */
 .project-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 26px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
 }
 
 .project-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--heading);
   margin: 0 0 6px;
-  font-size: 1.1rem;
 }
 
 .project-card .tagline {
-  color: var(--ink-dim);
-  margin: 0 0 16px;
-  font-size: 0.92rem;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.43;
+  margin: 0 0 var(--space-md);
 }
 
 .tags {
   display: flex;
-  gap: 6px;
+  gap: var(--space-sm);
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
+/* -- Badge / tag / pill (DESIGN.md §4: neutral subtle-surface, full radius) -- */
 .tag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 3px 9px;
-  border-radius: 3px;
-  background: var(--accent);
-  color: var(--accent-ink);
+  display: inline-block;
+  background: var(--canvas);
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--hairline);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+a.tag:hover,
+a.tag:focus-visible {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+a.tag:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .stack-line {
-  color: var(--ink-dim);
-  font-size: 0.82rem;
+  color: var(--secondary);
+  font-size: 12px;
   margin: 0;
-  font-variant-numeric: tabular-nums;
 }
 
 /* -- Skills -- */
 .skill-groups {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 22px;
+  gap: var(--space-lg);
 }
 
 .skill-groups h4 {
-  margin: 0 0 10px;
-  font-size: 0.78rem;
+  margin: 0 0 var(--space-sm);
+  font-size: 12px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-dim);
-  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--secondary);
 }
 
 .pill-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
 .pill {
-  font-size: 0.85rem;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   padding: 5px 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  color: var(--heading);
+  border: 1px solid var(--hairline);
 }
 
 /* -- Education / certs -- */
@@ -318,12 +371,13 @@ section.block {
 }
 
 .simple-list li {
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--hairline);
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  font-size: 0.9rem;
+  gap: var(--space-md);
+  font-size: 14px;
+  color: var(--heading);
 }
 
 .simple-list li:first-child {
@@ -331,22 +385,66 @@ section.block {
 }
 
 .simple-list .muted {
-  color: var(--ink-dim);
-  font-size: 0.82rem;
+  color: var(--secondary);
+  font-size: 12px;
   white-space: nowrap;
 }
 
-footer {
-  padding: 32px 0 72px;
-  color: var(--ink-dim);
-  font-size: 0.78rem;
-  border-top: 1px solid var(--line);
-  margin-top: 8px;
+/* -- Other projects (lightweight list — DESIGN.md §5: only the featured project gets card treatment) -- */
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-@media (max-width: 560px) {
+.project-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.project-list li:first-child {
+  border-top: none;
+}
+
+.proj-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--heading);
+  margin: 0 0 4px;
+}
+
+.proj-desc {
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--body);
+  margin: 0;
+  max-width: 48ch;
+}
+
+.proj-links {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+footer {
+  color: var(--secondary);
+  font-size: 12px;
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--space-lg);
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    padding: var(--space-lg);
+    margin: var(--space-lg) auto;
+  }
   .hero {
-    padding-top: 56px;
     flex-direction: column;
     text-align: center;
   }
@@ -358,7 +456,7 @@ footer {
   }
   .timeline-item {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: var(--space-xs);
   }
   .simple-list li {
     flex-direction: column;

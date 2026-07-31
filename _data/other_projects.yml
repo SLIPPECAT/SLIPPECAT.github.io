@@ -1,0 +1,8 @@
+- name: "likelion-attendance"
+  desc: "멋쟁이사자부트캠프 출결현황 PDF로 80% 수료 가능 여부를 계산하는 개인용 웹 앱"
+  repo: "https://github.com/SLIPPECAT/likelion-attendance"
+  demo: "https://slippecat.github.io/likelion-attendance/"
+- name: "LikeLionBar"
+  desc: "멋쟁이사자처럼 부트캠프 출결을 까먹지 않게 해주는 macOS 메뉴바 앱 (비공식)"
+  repo: "https://github.com/SLIPPECAT/LikeLionBar"
+  demo: ""
