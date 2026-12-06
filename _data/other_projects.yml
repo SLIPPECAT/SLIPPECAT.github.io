@@ -4,4 +4,18 @@
 #   desc: "한 줄 설명"
 #   repo: "https://github.com/..."
 #   demo: ""   # 배포 주소, 없으면 빈 문자열
-[]
+
+- name: "tap-me-volleyball"
+  desc: "휴대폰으로 찍은 배구 경기 영상에서 자기를 한 번 탭하면, 나를 따라가는 세로 하이라이트를 만들어 줍니다. 배구구 기능으로 만들어 Meta AI Developer Hackathon 2026에 냈습니다(Muse Spark · SAM 3.1)."
+  repo: "https://github.com/SLIPPECAT/tap-me-volleyball"
+  demo: ""
+
+- name: "quorum"
+  desc: "여러 사람이 합의해야 하는 일정을 하나의 AI 에이전트 세션에서 같이 정하는 도구입니다. c0mpiled-17 Seoul 해커톤에서 만들었습니다."
+  repo: "https://github.com/SLIPPECAT/quorum"
+  demo: "https://quorum-c0mpiled17.vercel.app"
+
+- name: "linelock"
+  desc: "화면의 글을 한 줄씩 정해진 속도로 칠해 나가는 읽기 집중 도우미입니다. OS 내장 OCR로 어떤 앱의 글이든 그대로 읽습니다(macOS · Windows)."
+  repo: "https://github.com/SLIPPECAT/linelock"
+  demo: ""
