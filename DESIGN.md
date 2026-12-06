@@ -65,11 +65,11 @@ Do not introduce marketing colors (orange, pink, violet) or semantic error/succe
 - No literal table exists in the current site or in the Wanted capture it inherits from. If one is needed (e.g. a skills-comparison matrix), build it from the base scale only: 14px/400 body cells, 12px/500 header/caption row, `#e8e9ea` hairline row dividers, `8px`/`14px` (xs/md) cell padding. Do not invent striping, hover-highlight, or sort-icon styling without a stated need.
 
 #### Card
-- Featured-project card (배구구): flat, no shadow, 12px media/thumbnail radius, 14px internal gap, 16px/600 title, 14px/400 tagline, tag row beneath. Mirrors Wanted's job-card composition: information leads, decoration stays secondary.
+- Featured-project card (배구구): flat, no shadow, 12px media/thumbnail radius, 14px internal gap, 16px/600 title, 14px/400 tagline, a case list (14px/600 case title + 14px/400 one-line summary, hairline dividers, no numbers), tag row beneath. Mirrors Wanted's job-card composition: information leads, decoration stays secondary.
 - Career/education rows read as a lighter card variant: no border or shadow, just spacing rhythm (see §5).
 
 #### Badge
-- Tag/pill (`WEB`, `iOS`, `ANDROID`, skill pills like `Java`, `Kafka`): 12px/500 caption type, `#f8f8f8` subtle-surface background, `#171719` or `#858688` foreground, pill radius (`9999`). No filled-color semantic badges (success/warning) are evidenced — keep neutral until a real status exists.
+- Tag/pill (`WEB`, `iOS`, `ANDROID`, skill pills like `Java`, `Redis`): 12px/500 caption type, `#f8f8f8` subtle-surface background, `#171719` or `#858688` foreground, pill radius (`9999`). No filled-color semantic badges (success/warning) are evidenced — keep neutral until a real status exists.
 
 #### Tabs
 - Not evidenced in the Wanted capture (no segmented-control token was promoted there either) and not present on this single-page portfolio. Do not add tabs speculatively; if the site grows multi-section navigation, derive tab styling from the button tokens above rather than inventing a new visual language.
@@ -114,7 +114,7 @@ Direct, practical, and evidence-first — the same register Wanted uses for its 
 
 ## 11. Brand Narrative
 
-류준영's story is a career transition made concrete through work, not through claims: six years as an elementary-school teacher (인헌초, 염동초, 2016–2023), then a move into software development at 큐리온 코리아 (2023.06–2025.09) as a 책임연구원. Alongside that, he built 배구구, a community platform for volleyball players spanning web, iOS, and Android, using Next.js, TypeScript, Spring Boot, JPA, PostgreSQL, Flutter, and GCP Cloud Run. The portfolio's job is to make that trajectory — teacher to developer, plus one real shipped product — legible to a reviewer in under a minute. Like Wanted Montage's own framing, the site composes consistency from a small set of reusable parts (hero, timeline row, one project card, skill pills, education list) rather than one-off decoration, because the story itself is already the differentiator; the design should not compete with it.
+류준영's story is a career transition made concrete through work, not through claims: about seven years as an elementary-school teacher (인헌초, 염동초, 2016.03–2023.02), then a move into software development at 큐리온 코리아 (2023.06–2025.10) as a 책임연구원, and a short AI-education coordinator role at 서울당서초 (2026.09–2026.12). Since 2025.07 류준영 has run 배구구 alone — a community platform for amateur volleyball spanning web, iOS, and Android (Spring Boot, JPA, PostgreSQL, Redis, Next.js, TypeScript, Flutter, GCP Cloud Run), registered as a sole proprietorship in 2026.11. Site copy mirrors the job-application resume in `~/projects/job-applications`; operating metrics (user counts, before/after percentages) stay off this public site. The portfolio's job is to make that trajectory — teacher to developer, plus one real shipped product — legible to a reviewer in under a minute. Like Wanted Montage's own framing, the site composes consistency from a small set of reusable parts (hero, timeline row, one project card, skill pills, education list) rather than one-off decoration, because the story itself is already the differentiator; the design should not compete with it.
 
 ## 12. Principles
 

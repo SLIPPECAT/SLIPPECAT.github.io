@@ -6,9 +6,9 @@ title: "류준영 — 개발자"
   <img class="hero-avatar" src="{{ '/assets/avatar.jpg' | relative_url }}" alt="류준영" />
   <div class="hero-text">
     <h1>류준영</h1>
-    <p class="bio">초등학교 교사에서 개발자로 전환한 뒤, 검색 솔루션 기업 큐리온에서 책임연구원으로 근무했습니다. 이후 배구 커뮤니티 플랫폼 배구구를 만들었습니다.</p>
+    <p class="bio">배구와 학교, 제가 오래 있던 현장의 불편을 고민하고 해결할 방법을 찾아 실행합니다. 초등학교 교사로 7년 일한 뒤 개발자로 옮겼고, 지금은 생활체육 배구 플랫폼 배구구를 혼자 만들어 운영하고 있습니다.</p>
     <div class="links">
-      <a href="mailto:ryjun91@naver.com">ryjun91@naver.com</a>
+      <a href="mailto:ryjun91@gmail.com">ryjun91@gmail.com</a>
       <a href="https://github.com/SLIPPECAT" target="_blank" rel="noopener" class="btn-secondary" title="github.com/SLIPPECAT">GitHub</a>
     </div>
   </div>
@@ -31,16 +31,36 @@ title: "류준영 — 개발자"
   <h2>대표 프로젝트</h2>
   <div class="project-card">
     <h3>배구구 (Baegugu)</h3>
-    <p class="tagline">배구를 더 편하게, 더 즐겁게 — 배구인을 위한 커뮤니티 플랫폼 (1인 개발·운영)</p>
+    <p class="tagline">대회·팀·모집 정보를 한곳에 모은 생활체육 배구 커뮤니티 플랫폼. 혼자 기획·설계 결정·검증·운영하고, 구현은 대부분 Claude Code가 합니다.</p>
+    <dl class="case-list">
+      <div>
+        <dt>검색 결과 0건 줄이기</dt>
+        <dd>결과가 없던 원인이 검색 기능이 아니라 등록된 팀 부족임을 확인하고, 등록되지 않은 팀도 대회 참가 기록으로 찾을 수 있게 했습니다.</dd>
+      </div>
+      <div>
+        <dt>답 없는 가입 신청 정리</dt>
+        <dd>운영진이 떠난 동호회에 쌓이던 가입 신청을 7일째 근처 동호회 안내, 30일 뒤 자동 닫기로 정리했습니다. 예전 앱 버전과도 호환되게 넣었습니다.</dd>
+      </div>
+      <div>
+        <dt>서버 오류 줄이기</dt>
+        <dd>앱을 열 때 요청이 몰려 DB 연결이 모자라던 문제를, 반복 SQL을 묶고 연결 한도를 조정해 해결했습니다.</dd>
+      </div>
+      <div>
+        <dt>검색어 해석 속도 개선</dt>
+        <dd>문장 검색에서 Gemini 해석을 기다리던 시간을, 실제 검색어로 결과를 비교한 뒤 규칙 방식으로 바꿔 없앴습니다.</dd>
+      </div>
+    </dl>
     <div class="tags">
       <a class="tag" href="https://baegugu.com" target="_blank" rel="noopener">WEB</a>
       <a class="tag" href="https://apps.apple.com/us/app/%EB%B0%B0%EA%B5%AC%EA%B5%AC/id6757256785" target="_blank" rel="noopener">iOS</a>
       <a class="tag" href="https://play.google.com/store/apps/details?id=com.baegugu.app" target="_blank" rel="noopener">ANDROID</a>
+      <a class="tag" href="https://github.com/SLIPPECAT/baegugu-code-samples" target="_blank" rel="noopener">코드 발췌</a>
     </div>
-    <p class="stack-line">Next.js · TypeScript · Spring Boot · JPA · PostgreSQL · Flutter · GCP Cloud Run · Gemini 2.5</p>
+    <p class="stack-line">Spring Boot · JPA · PostgreSQL · Redis · Next.js · TypeScript · Flutter · GCP Cloud Run</p>
   </div>
 </section>
 
+{% if site.data.other_projects.size > 0 %}
 <section class="block">
   <h2>다른 프로젝트</h2>
   <ul class="project-list">
@@ -60,23 +80,48 @@ title: "류준영 — 개발자"
     {% endfor %}
   </ul>
 </section>
+{% endif %}
 
 <section class="block">
   <h2>기술 스택</h2>
   <div class="skill-groups">
     <div>
-      <h4>백엔드</h4>
+      <h4>서버</h4>
       <div class="pill-row">
         <span class="pill">Java</span>
-        <span class="pill">Spring</span>
+        <span class="pill">Spring Boot</span>
+        <span class="pill">JPA</span>
         <span class="pill">Python</span>
       </div>
     </div>
     <div>
-      <h4>데이터 · 검색</h4>
+      <h4>데이터</h4>
       <div class="pill-row">
-        <span class="pill">Kafka</span>
-        <span class="pill">ELK</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">Redis</span>
+      </div>
+    </div>
+    <div>
+      <h4>웹 · 앱</h4>
+      <div class="pill-row">
+        <span class="pill">Next.js</span>
+        <span class="pill">TypeScript</span>
+        <span class="pill">Flutter</span>
+      </div>
+    </div>
+    <div>
+      <h4>인프라</h4>
+      <div class="pill-row">
+        <span class="pill">GCP Cloud Run</span>
+        <span class="pill">Cloud SQL</span>
+        <span class="pill">Vercel</span>
+      </div>
+    </div>
+    <div>
+      <h4>AI</h4>
+      <div class="pill-row">
+        <span class="pill">Gemini · Claude · OpenAI API</span>
+        <span class="pill">Claude Code</span>
       </div>
     </div>
   </div>

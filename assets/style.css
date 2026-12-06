@@ -463,3 +463,29 @@ footer {
     gap: 2px;
   }
 }
+
+/* -- Featured project: case list (flat, inside the card — DESIGN.md §4 Card) -- */
+.case-list {
+  margin: 0 0 var(--space-md);
+  padding: 0;
+}
+
+.case-list > div {
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.case-list dt {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.43;
+  color: var(--heading);
+  margin: 0 0 2px;
+}
+
+.case-list dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--body);
+}
