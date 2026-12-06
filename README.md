@@ -8,12 +8,35 @@ Jekyll · Pretendard Variable · 순수 CSS (프레임워크 없음)
 
 ## 로컬 실행
 
-```bash
-bundle install
-bundle exec jekyll serve
-```
+macOS 기본 Ruby(2.6)로는 `Gemfile.lock`이 요구하는 bundler 4.x를 쓸 수 없어서, Homebrew Ruby를 씁니다.
 
-`http://127.0.0.1:4000`에서 확인.
+1. Homebrew Ruby가 없으면, 설치합니다.
+
+   ```bash
+   brew install ruby
+   ```
+
+2. 지금 터미널에서 Homebrew Ruby를 먼저 쓰도록 PATH를 바꿉니다. 새 터미널을 열 때마다 다시 해야 합니다. 계속 쓰려면 이 줄을 `~/.zshrc`에 넣습니다.
+
+   ```bash
+   export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+   ```
+
+3. 의존성을 설치합니다.
+
+   ```bash
+   bundle install
+   ```
+
+4. 로컬 서버를 띄웁니다.
+
+   ```bash
+   bundle exec jekyll serve
+   ```
+
+5. 브라우저에서 `http://127.0.0.1:4000`을 엽니다.
+
+주의: `Could not find 'bundler' (4.0.16)` 오류가 나면 2단계를 빠뜨린 것입니다. `which ruby`가 `/opt/homebrew/opt/ruby/bin/ruby`를 가리키는지 확인합니다.
 
 ## 구조
 
